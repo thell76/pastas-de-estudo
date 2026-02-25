@@ -1,19 +1,16 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState, useRef } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
-import Autoplay from 'embla-carousel-autoplay';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from './ui/button';
 import { heroSlides } from '../data/mock';
 
 const HeroSlider = () => {
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    { 
-      loop: true,
-      duration: 30
-    },
-    [Autoplay({ delay: 4000, stopOnInteraction: false })]
-  );
+  const [emblaRef, emblaApi] = useEmblaCarousel({ 
+    loop: true,
+    duration: 20
+  });
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const autoplayRef = useRef(null);
 
   const scrollPrev = useCallback(() => {
     if (emblaApi) emblaApi.scrollPrev();
@@ -35,13 +32,52 @@ const HeroSlider = () => {
     setSelectedIndex(emblaApi.selectedScrollSnap());
   }, [emblaApi]);
 
+  // Setup autoplay
+  useEffect(() => {
+    if (!emblaApi) return;
+
+    const play = () => {
+      if (autoplayRef.current) {
+        clearInterval(autoplayRef.current);
+      }
+      autoplayRef.current = setInterval(() => {
+        if (emblaApi) {
+          emblaApi.scrollNext();
+        }
+      }, 4000);
+    };
+
+    // Start autoplay
+    play();
+
+    // Restart on user interaction
+    emblaApi.on('pointerDown', () => {
+      if (autoplayRef.current) {
+        clearInterval(autoplayRef.current);
+      }
+    });
+
+    emblaApi.on('pointerUp', () => {
+      play();
+    });
+
+    return () => {
+      if (autoplayRef.current) {
+        clearInterval(autoplayRef.current);
+      }
+    };
+  }, [emblaApi]);
+
+  // Setup selection listener
   useEffect(() => {
     if (!emblaApi) return;
     onSelect();
     emblaApi.on('select', onSelect);
+    emblaApi.on('reInit', onSelect);
 
     return () => {
       emblaApi.off('select', onSelect);
+      emblaApi.off('reInit', onSelect);
     };
   }, [emblaApi, onSelect]);
 

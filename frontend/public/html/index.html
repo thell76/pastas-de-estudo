@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Define o conjunto de caracteres como UTF-8 -->
+    <meta charset="UTF-8">
+    <!-- Configura a viewport para responsividade -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título da página que aparece na aba do navegador -->
+    <title>AutoMax - Loja de Carros Esportivos</title>
+    <!-- Link para o arquivo CSS externo -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- ========== CABEÇALHO ========== -->
+    <header class="header">
+        <div class="container">
+            <!-- Logo/Nome da loja -->
+            <div class="logo">
+                <h1>AutoMax</h1>
+                <span class="tagline">Carros Esportivos de Luxo</span>
+            </div>
+            
+            <!-- Menu de navegação -->
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#inicio" class="nav-link active">Início</a></li>
+                    <li><a href="#carros" class="nav-link">Carros</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== SEÇÃO PRINCIPAL ========== -->
+    <main>
+        <!-- Seção de Boas-vindas -->
+        <section id="inicio" class="welcome-section">
+            <div class="container">
+                <h2>Bem-vindo à AutoMax</h2>
+                <p class="welcome-text">
+                    Descubra os melhores carros esportivos do mercado. 
+                    Na AutoMax, oferecemos veículos de alta performance com 
+                    qualidade e procedência garantidas. Realize o sonho de 
+                    dirigir um carro dos seus sonhos!
+                </p>
+            </div>
+        </section>
+
+        <!-- Seção do Carrossel de Carros -->
+        <section id="carros" class="carousel-section">
+            <div class="container">
+                <h2>Nossos Carros</h2>
+                
+                <!-- Estrutura do Carrossel -->
+                <div class="carousel">
+                    <!-- Botão Anterior -->
+                    <button class="carousel-btn prev-btn" id="prevBtn" aria-label="Carro anterior">
+                        &#10094;
+                    </button>
+                    
+                    <!-- Container do conteúdo do carrossel -->
+                    <div class="carousel-content" id="carouselContent">
+                        <!-- Imagem do carro -->
+                        <div class="carousel-image">
+                            <img id="carImage" src="" alt="Imagem do carro">
+                        </div>
+                        
+                        <!-- Informações do carro -->
+                        <div class="carousel-info">
+                            <h3 id="carName">Nome do Carro</h3>
+                            <p class="car-price" id="carPrice">R$ 0,00</p>
+                            <p class="car-description" id="carDescription">Descrição do carro</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Botão Próximo -->
+                    <button class="carousel-btn next-btn" id="nextBtn" aria-label="Próximo carro">
+                        &#10095;
+                    </button>
+                </div>
+                
+                <!-- Indicadores do carrossel (bolinhas) -->
+                <div class="carousel-indicators" id="carouselIndicators">
+                    <!-- Os indicadores serão gerados pelo JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Contato -->
+        <section id="contato" class="contact-section">
+            <div class="container">
+                <h2>Entre em Contato</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <p>Av. Brasil, 1500 - São Paulo, SP</p>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <p>(11) 99999-8888</p>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <p>contato@automax.com.br</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== RODAPÉ ========== -->
+    <footer class="footer">
+        <div class="container">
+            <!-- Texto de direitos autorais -->
+            <p class="copyright">
+                &copy; 2024 AutoMax - Todos os direitos reservados
+            </p>
+            
+            <!-- Contato fictício -->
+            <p class="footer-contact">
+                Atendimento: (11) 99999-8888 | contato@automax.com.br
+            </p>
+            
+            <!-- Links simples -->
+            <div class="footer-links">
+                <a href="#inicio">Início</a>
+                <a href="#carros">Carros</a>
+                <a href="#contato">Contato</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Link para o arquivo JavaScript externo -->
+    <script src="../js/script.js"></script>
+</body>
+</html>

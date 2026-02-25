@@ -27,17 +27,13 @@ body {
 
 .embla__container {
   display: flex;
-  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  backface-visibility: hidden;
+  touch-action: pan-y;
 }
 
 .embla__slide {
   flex: 0 0 100%;
   min-width: 0;
-  position: relative;
-}
-
-.embla__slide > div {
-  animation: fadeSlideIn 0.8s ease-out;
 }
 
 @keyframes fadeSlideIn {

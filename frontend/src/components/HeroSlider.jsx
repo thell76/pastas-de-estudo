@@ -1,11 +1,18 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
+import Autoplay from 'embla-carousel-autoplay';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from './ui/button';
 import { heroSlides } from '../data/mock';
 
 const HeroSlider = () => {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    { 
+      loop: true,
+      duration: 30
+    },
+    [Autoplay({ delay: 4000, stopOnInteraction: false })]
+  );
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const scrollPrev = useCallback(() => {
@@ -32,14 +39,8 @@ const HeroSlider = () => {
     if (!emblaApi) return;
     onSelect();
     emblaApi.on('select', onSelect);
-    
-    // Auto-play: troca a cada 4 segundos
-    const autoplay = setInterval(() => {
-      emblaApi.scrollNext();
-    }, 4000);
 
     return () => {
-      clearInterval(autoplay);
       emblaApi.off('select', onSelect);
     };
   }, [emblaApi, onSelect]);
